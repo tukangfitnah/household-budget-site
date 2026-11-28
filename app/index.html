@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nest Egg — Household Budget</title>
+<meta name="description" content="A household budget site that works: a dashboard, a 50/30/20 budget planner, an expense tracker, bills and subscriptions, savings goals, a debt payoff calculator and an emergency fund calculator — with real figures for a sample household.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Household budget · November 2026</p>
+    <h1>Nest Egg</h1>
+    <p class="tagline">Know where the money goes, before the month is over. Six tools for one household's budget — plan it, track it, pay the bills, save for what's next.</p>
+    <nav id="nav" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 id="page-title" class="sr-only">Dashboard</h2>
+  <div id="page"></div>
+
+  <section class="method">
+    <h2>How this site works</h2>
+    <p>Nest Egg ships with a sample household — the Alvarez family, two adults and one child, take-home pay $4,850 a month — so every page shows real figures and every control does something. Add an expense, tick a bill paid, cancel a subscription, move money into a goal: the numbers update at once, and your changes are kept in this browser (localStorage) until you reset them.</p>
+    <h3>The 50/30/20 rule</h3>
+    <p>Half of take-home pay for needs (housing, utilities, groceries, transport, health), three-tenths for wants (dining, fun, clothing, kids, travel), a fifth for savings and extra debt payments. It is a starting point, not a law: a household with high rent will run needs over 50%, and the planner shows exactly by how much.</p>
+    <p class="fine"><button id="reset-data" class="btn small" type="button">Reset the sample data</button> — restores the household as it was. Nest Egg is a budgeting tool, not financial advice; figures are the sample household's own.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Nest Egg · Household Budget · All figures in US dollars · Sample household, November 2026</p>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
