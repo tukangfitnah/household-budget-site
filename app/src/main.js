@@ -1,4 +1,4 @@
-// Nest Egg wiring: hash routing between the six pages, the shared household
+// Nest Egg wiring: hash routing between the seven pages, the shared household
 // state (seeded from data.js, kept in localStorage once the user changes
 // it), and one delegated handler for every control on the site.
 
@@ -152,6 +152,8 @@ $("reset-data").addEventListener("click", () => {
   state.bills = BILLS.map((x) => ({ ...x }));
   state.subscriptions = SUBSCRIPTIONS.map((x) => ({ ...x }));
   state.goals = GOALS.map((x) => ({ ...x }));
+  state.debt = { ...DEBT };
+  state.expenseFilter = "All";
   render();
 });
 

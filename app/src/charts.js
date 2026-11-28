@@ -32,7 +32,7 @@ export function donut(parts) {
     .map((p) => `<li><span class="dot" style="background:${p.color}"></span>${p.label}: <strong>${money(p.value)}</strong> (${pct(p.value, total)}%)</li>`)
     .join("");
   return `<div class="donut-wrap">
-    <div class="donut" style="background:conic-gradient(${stops.join(",")})"><span class="donut-center">${money(total)}<small>a month</small></span></div>
+    <div class="donut" style="background:conic-gradient(${stops.join(",")})"><span class="donut-center">${money(total)}<small>planned a month</small></span></div>
     <ul class="legend">${legend}</ul>
   </div>`;
 }

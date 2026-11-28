@@ -5,13 +5,13 @@
 :root {
   --paper: #f6f3ea;
   --ink: #1e2420;
-  --muted: #6b7268;
+  --muted: #5f6660;
   --card: #ffffff;
   --line: #e0dcc9;
   --green: #2f6f4f;
   --green-dark: #234f39;
   --green-soft: #e2efe6;
-  --amber: #b97e1e;
+  --amber: #8a5f14;
   --amber-soft: #fbf0d7;
   --red: #a83226;
   --red-soft: #fbe9e5;
@@ -19,6 +19,8 @@
 }
 
 * { box-sizing: border-box; }
+
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
 body {
   margin: 0;

@@ -13,18 +13,13 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
-function groupTotals(plan, spent) {
-  const out = { needs: 0, wants: 0, savings: 0 };
-  for (const p of plan) out[p.group] += spent[p.category] || 0;
-  return out;
-}
-
 export function dashboard(state) {
   const { plan, expenses, bills, goals, takeHome } = state;
   const spent = sumByCategory(expenses);
   const spentTotal = total(expenses);
   const remaining = takeHome - spentTotal;
-  const groups = groupTotals(plan, spent);
+  const groups = { needs: 0, wants: 0, savings: 0 };
+  for (const p of plan) groups[p.group] += p.planned;
   const saved = plan.find((p) => p.category === "Savings").planned;
   const unpaid = bills.filter((b) => !b.paid);
   const rows = plan
@@ -44,11 +39,11 @@ export function dashboard(state) {
   </section>
   <div class="two-col">
     <section class="panel">
-      <h3>Where the money went</h3>
+      <h3>Where the money is planned to go</h3>
       ${donut([
         { label: "Needs", value: groups.needs, color: "#2f6f4f" },
         { label: "Wants", value: groups.wants, color: "#d9a441" },
-        { label: "Savings", value: groups.savings || saved, color: "#476b6b" },
+        { label: "Savings", value: groups.savings, color: "#476b6b" },
       ])}
       <p class="hint">Needs ${pct(groups.needs, takeHome)}% · Wants ${pct(groups.wants, takeHome)}% · Savings ${pct(saved, takeHome)}% of take-home pay. The 50/30/20 rule aims for 50 / 30 / 20.</p>
     </section>
@@ -192,7 +187,7 @@ export function billsView(state) {
           : `<span class="tag">Cancelled</span>`}
       </li>`).join("")}
       </ul>
-      <p class="hint">Cancelling the meal kit already saves this household ${money(0)} — it was cancelled last month. Check the list every month: a forgotten $11 subscription is $132 a year.</p>
+      <p class="hint">The meal kit is already cancelled — check the list every month: a forgotten $11 subscription is $132 a year.</p>
     </section>
   </div>`;
 }
